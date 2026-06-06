@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ANGKASA STORE | Toko Akun Game Terpercaya</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css">
+<script>
+tailwind.config={theme:{extend:{colors:{
+utama:'#1A0B3B',
+unguGelap:'#181050',
+unguKartu:'#2A1B75',
+hitamGelap:'#121212',
+abuHitam:'#1E1E1E',
+pinkAktif:'#FF4081',
+merahMuda:'#FF2E63',
+kuningOranye:'#FF9F1C',
+biruMuda:'#3B82F6',
+hijauTombol:'#00C853',
+unguBiru:'#7B2FFD',
+abuTeks:'#BBBBBB',
+unguMuda:'#A78BFA'
+}}}}
+</script>
+<style>
+* {margin:0;padding:0;box-sizing:border-box; -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; text-rendering: optimizeLegibility;}
+body {
+  background-color: #181050 !important;
+  color: #FFFFFF;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen, Ubuntu, sans-serif;
+  padding-bottom: 90px;
+  min-height: 100vh;
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(123, 47, 253, 0.12) 0%, transparent 55%),
+    radial-gradient(circle at 80% 10%, rgba(59, 130, 246, 0.12) 0%, transparent 55%),
+    radial-gradient(circle at 50% 80%, rgba(255, 159, 28, 0.1) 0%, transparent 55%);
+  background-attachment: fixed;
+  background-size: 100% 100%;
+}
+
+@keyframes gradasiBergerak {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+@keyframes kilauCahaya {
+  0% {transform: translateX(-100%) rotate(45deg);}
+  100% {transform: translateX(200%) rotate(45deg);}
+}
+
+@keyframes melayang {
+  0% {transform: translateY(0px);}
+  50% {transform: translateY(-8px);}
+  100% {transform: translateY(0px);}
+}
+
+@keyframes bayangan {
+  0% {box-shadow: 0 10px 25px rgba(123, 47, 253, 0.22);}
+  50% {box-shadow: 0 10px 30px rgba(255, 159, 28, 0.28);}
+  100% {box-shadow: 0 10px 25px rgba(123, 47, 253, 0.22);}
+}
+
+.halaman {
+  display: none;
+  padding: 16px;
+  min-height: 100vh;
+}
+.halaman.aktif {
+  display: block !important;
+}
+
+.banner-utama {
+  background: linear-gradient(135deg, #2A1B75, #1E1460, #2A1B75);
+  background-size: 400% 400%;
+  animation: gradasiBergerak 8s ease infinite;
+  border-radius: 28px;
+  padding: 28px 22px;
+  margin-bottom: 22px;
+  position: relative;
+  overflow: hidden;
+  border: 1.5px solid rgba(123, 47, 253, 0.35);
+  animation: gradasiBergerak 8s ease infinite, bayangan 4s ease infinite;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.15);
+}
+.banner-utama::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 35%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+  transform: rotate(45deg);
+  animation: kilauCahaya 6s linear infinite;
+  filter: blur(1px);
+}
+
+.bintang-resmi {
+  background: linear-gradient(90deg, #FF2E63, #FF4081, #FF2E63);
+  background-size: 200% 200%;
+  animation: gradasiBergerak 3s ease infinite;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 5px 18px;
+  border-radius: 22px;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-bottom: 18px;
+  box-shadow: 0 3px 10px rgba(255, 46, 99, 0.35);
+  border: 0.5px solid rgba(255,255,255,0.1);
+}
+.nama-toko {
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.1;
+  background: linear-gradient(90deg, #FF9F1C, #FF7A00, #FF9F1C);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradasiBergerak 4s ease infinite;
+  margin-bottom: 14px;
+  letter-spacing: 0.5px;
+  filter: drop-shadow(0 2px 4px rgba(255, 159, 28, 0.2));
+}
+.desk-toko {
+  color: #A78BFA;
+  font-size: 16px;
+  line-height: 1.6;
+  margin-bottom: 22px;
+  font-weight: 400;
+}
+.label-keunggulan {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.label-item {
+  padding: 7px 16px;
+  border-radius: 22px;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border-width: 1.5px;
+}
+.label-item:hover {
+  transform: translateX(6px);
+  filter: brightness(1.25);
+}
+.l-aman {background: rgba(16, 185, 129, 0.18); color:#10B981; border:1.5px solid #10B98140;}
+.l-murni {background: rgba(59, 130, 246, 0.18); color:#3B82F6; border:1.5px solid #3B82F640;}
+.l-cepat {background: rgba(245, 158, 11, 0.18); color:#F59E0B; border:1.5px solid #F59E0B40;}
+.ikon-banner {
+  position: absolute;
+  top:22px; right:22px;
+  font-size: 72px;
+  background: linear-gradient(135deg, #3B82F6, #7B2FFD);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  opacity: 0.85;
+  animation: melayang 3s ease infinite;
+  filter: drop-shadow(0 3px 6px rgba(123, 47, 253, 0.2));
+}
+
+.box-cari {
+  background-color: #1E1E1E;
+  border-radius: 18px;
+  padding: 15px 18px;
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  border: 1.5px solid rgba(123, 47, 253, 0.25);
+  margin-bottom: 22px;
+  transition: all 0.3s ease;
+  animation: bayangan 5s ease infinite;
+  box-shadow: inset 0 2px 6px rgba(0,0,0,0.1);
+}
+.box-cari:focus-within {
+  border-color: #FF9F1C;
+  transform: scale(1.025);
+  box-shadow: 0 0 18px rgba(255, 159, 28, 0.35), inset 0 2px 6px rgba(0,0,0,0.1);
+}
+.box-cari i {color: #A78BFA; font-size: 19px; transition: 0.3s;}
+.box-cari:focus-within i {color: #FF9F1C; transform: scale(1.12);}
+.box-cari input {
+  flex:1; background: transparent; border: none; outline: none;
+  color: white; font-size: 16px;
+  font-weight: 400;
+}
+.box-cari input::placeholder {color:#94A3B8; opacity:0.8;}
+
+.wrap-kategori {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin-bottom: 26px;
+}
+.game-btn {
+  padding: 14px 10px; border-radius: 16px;
+  border: 1.5px solid rgba(255,255,255,0.12);
+  background-color: #1E1E1E; font-size: 15px; font-weight: 600;
+  display: flex; align-items: center; justify-content: center; gap: 7px;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+}
+.game-btn::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
+  transition: 0.5s;
+}
+.game-btn:hover::before {left: 100%;}
+.game-btn:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 18px rgba(0,0,0,0.35);
+}
+.mlbb {color:#FF9F1C; border-color:#FF9F1C40;}
+.ff {color:#FF2E63; border-color:#FF2E6340;}
+.efootball {color:#3B82F6; border-color:#3B82F640;}
+
+.wrap-menu {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.menu-kotak {
+  background: linear-gradient(145deg, #222222, #1A1A1A);
+  border-radius: 22px;
+  padding: 24px 20px; border: 1.5px solid rgba(123, 47, 253, 0.18);
+  cursor: pointer;
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+.menu-kotak::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(123, 47, 253, 0.08), transparent, rgba(59, 130, 246, 0.08));
+  opacity: 0;
+  transition: 0.4s;
+}
+.menu-kotak:hover::after {opacity: 1;}
+.menu-kotak:hover {
+  transform: translateY(-6px) scale(1.025);
+  border-color: #FF9F1C;
+  box-shadow: 0 12px 28px rgba(123, 47, 253, 0.25);
+}
+.ikon-menu-kotak {
+  width: 50px; height: 50px; border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; margin-bottom: 14px;
+  transition: all 0.3s ease;
+}
+.menu-kotak:hover .ikon-menu-kotak {
+  transform: scale(1.18) rotate(6deg);
+}
+.ikon-stok {background:rgba(255, 64, 129, 0.18); color:#FF4081;}
+.ikon-sewa {background:rgba(59, 130, 246, 0.18); color:#3B82F6;}
+.ikon-admin {background:rgba(16, 185, 129, 0.18); color:#10B981;}
+.ikon-profil {background:rgba(123, 47, 253, 0.18); color:#7B2FFD;}
+.judul-menu {font-size: 18px; font-weight: 700; margin-bottom: 5px; letter-spacing: 0.3px;}
+.desk-menu {color: #94A3B8; font-size: 14px; line-height:1.4;}
+
+.menu-tambahan {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.menu-dua {
+  background-color: #1E1E1E; border-radius: 16px;
+  padding: 16px 18px; display: flex; justify-content: space-between;
+  align-items: center; border: 1.5px solid rgba(255,255,255,0.1);
+  font-size: 16px; font-weight: 500; cursor:pointer; 
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.menu-dua:hover {
+  background: #252525;
+  border-color: #7B2FFD;
+  padding-left: 22px;
+}
+.ikon-menu-bwh {
+  width: 42px; height: 42px; border-radius: 12px;
+  display: flex; align-items: center; justify-content: center;
+  background-color: #2A2A2A; color:white;
+  transition: 0.3s;
+  font-size:17px;
+}
+.menu-dua:hover .ikon-menu-bwh {
+  background: linear-gradient(135deg, #7B2FFD, #3B82F6);
+  transform: rotate(12deg);
+}
+.menu-satu {
+  background-color: #1E1E1E; border-radius: 16px;
+  padding: 16px 18px; display: flex; justify-content: space-between;
+  align-items: center; border: 1.5px solid rgba(255,255,255,0.1);
+  font-size: 16px; font-weight: 500; margin-bottom: 12px; cursor:pointer; 
+  transition:0.3s;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+.menu-satu:hover {
+  background: #252525;
+  border-color: #10B981;
+  transform: scale(1.015);
+}
+.ikon-hijau {background:rgba(16, 185, 129, 0.22); color:#10B981;}
+.ikon-merah {background:rgba(255, 64, 129, 0.22); color:#FF4081;}
+
+.kartu-layanan {
+  background: linear-gradient(145deg, #202020, #1A1A1A);
+  border-radius: 22px;
+  padding: 26px 22px; border: 1.5px solid rgba(123, 47, 253, 0.25);
+  margin: 22px 0;
+  animation: bayangan 6s ease infinite;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+.kartu-layanan::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(circle, rgba(123, 47, 253, 0.08), transparent 70%);
+  animation: melayang 8s ease infinite;
+}
+.judul-layanan {
+  font-size: 17px; font-weight: 700; color: #FF9F1C;
+  text-align: center; margin-bottom: 14px;
+  letter-spacing: 1.2px;
+  position: relative;
+  line-height:1.4;
+}
+.garis-pemisah {
+  height: 1.5px; 
+  background: linear-gradient(90deg, transparent, #7B2FFD, transparent);
+  margin: 14px 0 18px 0;
+  border-radius:2px;
+}
+.daftar-item {
+  display: flex; align-items: center; gap: 11px;
+  padding: 7px 0; cursor: pointer; font-size: 15px;
+  border-radius: 10px; padding-left:10px; transition:0.3s;
+  position: relative;
+  z-index: 2;
+  font-weight:400;
+}
+.daftar-item:hover {
+  background: linear-gradient(90deg, rgba(123, 47, 253, 0.12), transparent);
+  padding-left: 14px;
+}
+.tanda-strip {
+  color: #FF9F1C; font-weight: 500; font-size: 17px;
+  width: 13px; text-align: center;
+  transition: 0.3s;
+}
+.daftar-item:hover .tanda-strip {transform: scale(1.35);}
+.kotak-ceklis {
+  width: 24px; height: 24px; border-radius: 6px;
+  border: 2.5px solid #22C55E; background: transparent;
+  display: flex; align-items: center; justify-content: center;
+  color: #22C55E; font-weight: bold; flex-shrink: 0;
+  transition: all 0.3s ease;
+  font-size:13px;
+}
+.kotak-ceklis.terpilih {
+  background-color: #22C55E; 
+  color: white;
+  transform: scale(1.18);
+  box-shadow: 0 0 10px rgba(34, 197, 94, 0.45);
+  border-color:#22C55E;
+}
+
+.kartu-produk-baru {
+  background: linear-gradient(145deg, #302080, #251870);
+  border-radius: 22px;
+  padding: 22px;
+  margin-bottom: 22px;
+  border: 1.5px solid rgba(255, 159, 28, 0.25);
+  transition: all 0.4s ease;
+  position: relative;
+  overflow: hidden;
+  animation: melayang 4s ease infinite alternate;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.12);
+}
+.kartu-produk-baru::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at top right, rgba(255, 159, 28, 0.12), transparent 60%);
+}
+.kartu-produk-baru:hover {
+  transform: translateY(-10px) scale(1.025);
+  border-color: #FF9F1C;
+  box-shadow: 0 14px 32px rgba(255, 159, 28, 0.28);
+}
+.ikon-produk-besar {
+  font-size: 62px;
+  text-align: center;
+  padding: 22px 0;
+  transition: 0.4s;
+  filter: drop-shadow(0 2px 4px rgba(0,0,0,0.15));
+}
+.kartu-produk-baru:hover .ikon-produk-besar {
+  transform: scale(1.12) rotate(-6deg);
+  filter: drop-shadow(0 0 10px currentColor);
+}
+.ikon-api {color:#FF6A00;}
+.ikon-berlian {color:#60A5FA;}
+.ikon-petir {color:#FFD700;}
+.nama-produk-baru {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 10px 0 8px 0;
+  transition: 0.3s;
+  letter-spacing:0.3px;
+  line-height:1.3;
+}
+.kartu-produk-baru:hover .nama-produk-baru {color: #FF9F1C;}
+.desk-produk-baru {
+  font-size: 15px;
+  color: #A78BFA;
+  margin-bottom: 14px;
+  line-height:1.5;
+}
+.harga-produk-baru {
+  font-size: 22px;
+  font-weight: 800;
+  color: #FF9F1C;
+  margin-bottom: 18px;
+  text-shadow: 0 0 10px rgba(255, 159, 28, 0.35);
+  letter-spacing:0.5px;
+}
+.tombol-beli-baru {
+  width: 100%;
+  background: linear-gradient(90deg, #00C853, #00E676, #00C853);
+  background-size: 200% 200%;
+  animation: gradasiBergerak 3s ease infinite;
+  color: white;
+  border: none;
+  border-radius: 18px;
+  padding: 15px;
+  font-size: 16px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 3px 10px rgba(0, 200, 83, 0.25);
+}
+.tombol-beli-baru:hover {
+  transform: scale(1.035);
+  box-shadow: 0 6px 18px rgba(0, 200, 83, 0.4);
+}
+.judul-kategori {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  font-size: 18px;
+  font-weight: 700;
+  margin: 26px 0 14px 0;
+  color: #FF9F1C;
+  letter-spacing:0.3px;
+}
+.ikon-kategori {
+  width: 34px; height: 34px; border-radius: 10px;
+  background-color: #2A1B75;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #FF9F1C;
+  transition: 0.3s;
+  font-size:16px;
+}
+.judul-kategori:hover .ikon-kategori {
+  transform: rotate(360deg);
+  background: #FF9F1C;
+  color: white;
+}
+
+.nav-bawah {
+  position: fixed; bottom: 0; left: 0; right: 0; height: 82px;
+  background: rgba(24, 16, 80, 0.45); backdrop-filter: blur(28px);
+  -webkit-backdrop-filter: blur(28px); border-radius: 28px 28px 0 0;
+  display: flex; justify-content: space-around; align-items: center;
+  border-top: 1.5px solid rgba(123, 47, 253, 0.25); z-index: 999;
+  box-shadow: 0 -6px 22px rgba(0,0,0,0.12);
+  padding:0 10px;
+}
+.nav-btn {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 5px; background: transparent; border: none; color: #94A3B8;
+  font-size: 12px; cursor: pointer; transition: all 0.3s ease;
+  padding: 10px 14px;
+  border-radius: 14px;
+  font-weight:500;
+}
+.nav-btn.aktif {
+  color: #FF9F1C !important; 
+  transform: scale(1.18);
+  background: rgba(255, 159, 28, 0.12);
+  box-shadow: 0 0 12px rgba(255, 159, 28, 0.25);
+}
+.nav-btn i {font-size: 22px; transition: 0.3s;}
+.nav-btn:hover:not(.aktif) {color: #A78BFA; transform: translateY(-4px);}
+
+.tombol-wa {
+  position:fixed;width:58px;height:58px;right:18px;bottom:92px;
+  background: linear-gradient(135deg, #7B2FFD, #3B82F6, #7B2FFD);
+  background-size: 300% 300%;
+  animation: gradasiBergerak 4s ease infinite, melayang 2.5s ease infinite;
+  border-radius:50%;display:flex;
+  align-items:center;justify-content:center; color:white;
+  text-decoration:none;font-size:24px;z-index:998;
+  box-shadow: 0 5px 18px rgba(123, 47, 253, 0.55);
+  transition:0.3s;
+  border:1px solid rgba(255,255,255,0.1);
+}
+.tombol-wa:hover {
+  transform: scale(1.22) rotate(16deg);
+  box-shadow: 0 8px 24px rgba(123, 47, 253, 0.7);
+}
+</style>
+</head>
+<body>
+
+<main id="beranda" class="halaman aktif">
+  <div class="banner-utama">
+    <span class="bintang-resmi"><i class="fa fa-star"></i> OFFICIAL STORE</span>
+    <h1 class="nama-toko">ANGKASA<br>STORE</h1>
+    <p class="desk-toko">Pusat Jual Beli & Sewa Ak<br>Game Terlengkap & Terpercaya ✨</p>
+    <div class="label-keunggulan">
+      <span class="label-item l-aman"><i class="fa fa-check"></i> Garansi Aman</span>
+      <span class="label-item l-murni"><i class="fa fa-lock"></i> Akun Murni</span>
+      <span class="label-item l-cepat"><i class="fa fa-bolt"></i> Respon Cepat</span>
+    </div>
+    <div class="ikon-banner"><i class="fa fa-globe"></i></div>
+  </div>
+
+  <div class="box-cari">
+    <i class="fa fa-search"></i>
+    <input type="text" placeholder="Cari Akun FF / MLBB / PUBG...">
+  </div>
+
+  <div class="wrap-kategori">
+    <div class="game-btn mlbb"><i class="fa fa-bolt"></i> MLBB</div>
+    <div class="game-btn ff"><i class="fa fa-fire"></i> Free Fire</div>
+    <div class="game-btn efootball"><i class="fa fa-futbol-o"></i> eFootball</div>
+  </div>
+
+  <div class="wrap-menu">
+    <div class="menu-kotak" onclick="gantiHalaman('produk', this)">
+      <div class="ikon-menu-kotak ikon-stok"><i class="fa fa-shopping-bag"></i></div>
+      <h3 class="judul-menu">Stok Akun</h3>
+      <p class="desk-menu">500+ Akun Siap Pakai</p>
+    </div>
+    <div class="menu-kotak" onclick="gantiHalaman('sewa', this)">
+      <div class="ikon-menu-kotak ikon-sewa"><i class="fa fa-exchange"></i></div>
+      <h3 class="judul-menu">Sewa Akun</h3>
+      <p class="desk-menu">Murah & Aman</p>
+    </div>
+    <div class="menu-kotak" onclick="bukaAdmin()">
+      <div class="ikon-menu-kotak ikon-admin"><i class="fa fa-whatsapp"></i></div>
+      <h3 class="judul-menu">Hubungi Admin</h3>
+      <p class="desk-menu">Respon 24 Jam</p>
+    </div>
+    <div class="menu-kotak" onclick="bukaRekber()">
+      <div class="ikon-menu-kotak ikon-profil"><i class="fa fa-handshake-o"></i></div>
+      <h3 class="judul-menu">RekBer Aman</h3>
+      <p class="desk-menu">Transaksi Terjamin</p>
+    </div>
+  </div>
+
+  <div class="menu-tambahan">
+    <div class="menu-dua" onclick="gantiHalaman('produk', this)">
+      <span>Stok Akun</span>
+      <div class="ikon-menu-bwh"><i class="fa fa-shopping-cart"></i></div>
+    </div>
+    <div class="menu-dua" onclick="bukaRekber()">
+      <span>RekBer</span>
+      <div class="ikon-menu-bwh"><i class="fa fa-handshake-o"></i></div>
+    </div>
+  </div>
+
+  <div class="menu-satu" onclick="bukaAdmin('JUAL AKUN')">
+    <span><i class="fa fa-gamepad mr-2"></i> Jual Akun Kamu</span>
+    <div class="ikon-menu-bwh ikon-hijau"><i class="fa fa-plus"></i></div>
+  </div>
+
+  <div class="menu-satu">
+    <span><i class="fa fa-image mr-2"></i> Info Terbaru</span>
+    <div class="ikon-menu-bwh ikon-merah"><i class="fa fa-commenting"></i></div>
+  </div>
+
+  <div class="kartu-layanan">
+    <div class="judul-layanan">KASS STORE MENYEDIAKAN KEBUTUHAN ANDA</div>
+    <div class="garis-pemisah"></div>
+
+    <div class="daftar-item" onclick="ubahPilihan(this)">
+      <span class="tanda-strip">—</span>
+      <div class="kotak-ceklis"><i class="fa fa-check"></i></div>
+      <span>SUNTIK ALL SOSMED</span>
+    </div>
+    <div class="daftar-item" onclick="ubahPilihan(this)">
+      <span class="tanda-strip">—</span>
+      <div class="kotak-ceklis"><i class="fa fa-check"></i></div>
+      <span>LINK PISING BUAT RIPER</span>
+    </div>
+    <div class="daftar-item" onclick="ubahPilihan(this)">
+      <span class="tanda-strip">—</span>
+      <div class="kotak-ceklis"><i class="fa fa-check"></i></div>
+      <span>JASTEB/UNCHEK</span>
+    </div>
+    <div class="daftar-item" onclick="ubahPilihan(this)">
+      <span class="tanda-strip">—</span>
+      <div class="kotak-ceklis"><i class="fa fa-check"></i></div>
+      <span>NOKOS WHATSAPP</span>
+    </div>
+    <div class="daftar-item" onclick="ubahPilihan(this)">
+      <span class="tanda-strip">—</span>
+      <div class="kotak-ceklis"><i class="fa fa-check"></i></div>
+      <span>MT BEND WHATSAPP</span>
+    </div>
+    <div class="daftar-item" onclick="ubahPilihan(this)">
+      <span class="tanda-strip">—</span>
+      <div class="kotak-ceklis"><i class="fa fa-check"></i></div>
+      <span>TOP UP ALL GAME</span>
+    </div>
+    <div class="daftar-item" onclick="ubahPilihan(this)">
+      <span class="tanda-strip">—</span>
+      <div class="kotak-ceklis"><i class="fa fa-check"></i></div>
+      <span>UNBANE WHATSAPP</span>
+    </div>
+    <div class="daftar-item" onclick="ubahPilihan(this)">
+      <span class="tanda-strip">—</span>
+      <div class="kotak-ceklis"><i class="fa fa-check"></i></div>
+      <span>BEND WHATSAPP</span>
+    </div>
+    <div class="daftar-item" onclick="ubahPilihan(this)">
+      <span class="tanda-strip">—</span>
+      <div class="kotak-ceklis"><i class="fa fa-check"></i></div>
+      <span>APK QRIS TANPA KTP</span>
+    </div>
+    <div class="daftar-item" onclick="ubahPilihan(this)">
+      <span class="tanda-strip">—</span>
+      <div class="kotak-ceklis"><i class="fa fa-check"></i></div>
+      <span>APK SUNTIK MURMER</span>
+    </div>
+    <div class="daftar-item" onclick="ubahPilihan(this)">
+      <span class="tanda-strip">—</span>
+      <div class="kotak-ceklis"><i class="fa fa-check"></i></div>
+      <span>APK WA GB WORK</span>
+    </div>
+    <div class="daftar-item" onclick="ubahPilihan(this)">
+      <span class="tanda-strip">—</span>
+      <div class="kotak-ceklis"><i class="fa fa-check"></i></div>
+      <span>APK NOKOS MURMER</span>
+    </div>
+    <div class="daftar-item" onclick="ubahPilihan(this)">
+      <span class="tanda-strip">—</span>
+      <div class="kotak-ceklis"><i class="fa fa-check"></i></div>
+      <span>NONTON BIOSKOP FREE</span>
+    </div>
+    <div class="daftar-item" onclick="ubahPilihan(this)">
+      <span class="tanda-strip">—</span>
+      <div class="kotak-ceklis"><i class="fa fa-check"></i></div>
+      <span>APK JB</span>
+    </div>
+    <div class="daftar-item" onclick="ubahPilihan(this)">
+      <span class="tanda-strip">—</span>
+      <div class="kotak-ceklis"><i class="fa fa-check"></i></div>
+      <span>WEB NOKOS MURMER</span>
+    </div>
+    <div class="daftar-item" onclick="ubahPilihan(this)">
+      <span class="tanda-strip">—</span>
+      <div class="kotak-ceklis"><i class="fa fa-check"></i></div>
+      <span>BUAT GMAIL DI BAYAR</span>
+    </div>
+    <div class="daftar-item" onclick="ubahPilihan(this)">
+      <span class="tanda-strip">—</span>
+      <div class="kotak-ceklis"><i class="fa fa-check"></i></div>
+      <span>WEB SEWA WA</span>
+    </div>
+    <div class="daftar-item" onclick="ubahPilihan(this)">
+      <span class="tanda-strip">—</span>
+      <div class="kotak-ceklis"><i class="fa fa-check"></i></div>
+      <span>JOB SEWA WA</span>
+    </div>
+
+    <button class="tombol-beli-baru mt-4" onclick="bukaAdmin()">
+      <i class="fa fa-whatsapp"></i> KIRIM PESANAN KE ADMIN
+    </button>
+  </div>
+</main>
+
+<main id="produk" class="halaman">
+  <div class="kartu-produk-baru">
+    <div class="ikon-produk-besar ikon-api"><i class="fa fa-fire"></i></div>
+    <h3 class="nama-produk-baru">Akun FF S1 - S13 LENGKAP</h3>
+    <p class="desk-produk-baru">Semua Season Ada | Skin Banyak | Aman Garansi 100%</p>
+    <div class="harga-produk-baru">Rp 850.000</div>
+    <button class="tombol-beli-baru" onclick="bukaAdmin('Akun FF S1 - S13 LENGKAP')">
+      <i class="fa fa-shopping-cart"></i> BELI SEKARANG
+    </button>
+  </div>
+
+  <div class="kartu-produk-baru">
+    <div class="ikon-produk-besar ikon-berlian"><i class="fa fa-diamond"></i></div>
+    <h3 class="nama-produk-baru">Akun FF EVO SEMUA MAX</h3>
+    <p class="desk-produk-baru">Senjata Evo Semua Level Maksimal | Skin Langka | Akun Sultan</p>
+    <div class="harga-produk-baru">Rp 1.500.000</div>
+    <button class="tombol-beli-baru" onclick="bukaAdmin('Akun FF EVO SEMUA MAX')">
+      <i class="fa fa-shopping-cart"></i> BELI SEKARANG
+    </button>
+  </div>
+
+  <div class="judul-kategori">
+    <div class="ikon-kategori"><i class="fa fa-bolt"></i></div>
+    <span>Akun Mobile Legends</span>
+  </div>
+
+  <div class="kartu-produk-baru">
+    <div class="ikon-produk-besar ikon-petir"><i class="fa fa-bolt"></i></div>
+    <h3 class="nama-produk-baru">Akun ML SKIN LEGEND LENGKAP</h3>
+    <p class="desk-produk-baru">Semua Skin Legend | Hero Lengkap | Rank Tertinggi</p>
+    <div class="harga-produk-baru">Rp 1.800.000</div>
+    <button class="tombol-beli-baru" onclick="bukaAdmin('Akun ML SKIN LEGEND LENGKAP')">
+      <i class="fa fa-shopping-cart"></i> BELI SEKARANG
+    </button>
+  </div>
+
+  <div class="kartu-produk-baru">
+    <div class="ikon-produk-besar ikon-petir"><i class="fa fa-bolt"></i></div>
+    <h3 class="nama-produk-baru">Akun ML HERO SEMUA ADA</h3>
+    <p class="desk-produk-baru">Semua Hero Terbuka | Skin Banyak | Aman & Terverifikasi</p>
+    <div class="harga-produk-baru">Rp 900.000</div>
+    <button class="tombol-beli-baru" onclick="bukaAdmin('Akun ML HERO SEMUA ADA')">
+      <i class="fa fa-shopping-cart"></i> BELI SEKARANG
+    </button>
+  </div>
+</main>
+
+<main id="sewa" class="halaman">
+  <div class="kartu-produk-baru">
+    <h2 class="nama-produk-baru text-center">𝗦𝗘𝗪𝗔 𝗔𝗞𝗨𝗡 𝗚𝗔𝗠𝗘</h2>
+    <p class="desk-produk-baru text-center">Pilih akun yang mau disewa dengan harga murah</p>
+    <button class="tombol-beli-baru mt-4" onclick="bukaAdmin('Sewa Akun Game')">
+      <i class="fa fa-whatsapp"></i> Hubungi Admin Sewa
+    </button>
+  </div>
+</main>
+
+<main id="pesanan" class="halaman">
+  <div class="kartu-produk-baru">
+    <h2 class="nama-produk-baru text-center">🛒 𝗗𝗔𝗙𝗧𝗔𝗥 𝗣𝗘𝗦𝗔𝗡𝗔𝗡</h2>
+    <p class="desk-produk-baru text-center">Barang yang kamu pilih akan muncul disini</p>
+  </div>
+</main>
+
+<main id="profil" class="halaman">
+  <div class="kartu-produk-baru text-center">
+    <div class="w-20 h-20 rounded-full bg-white mx-auto mb-3 flex items-center justify-center">
+      <i class="fa fa-user text-unguGelap text-3xl"></i>
+    </div>
+    <h2 class="nama-produk-baru">ANGKASA STORE</h2>
+    <p class="desk-produk-baru">✅ Terpercaya | ✅ Aman | ✅ 24 Jam Melayani</p>
+    <div class="mt-4 text-left space-y-2">
+      <p class="text-yellow-400 text-sm"><i class="fa fa-handshake-o mr-2"></i> RekBer Aman: <b>+62 853-5585-8241</b></p>
+      <p class="text-green-400 text-sm"><i class="fa fa-whatsapp mr-2"></i> Admin / Pesan Barang: <b>+62 853-5585-8234</b></p>
+      <p class="text-pink-400 text-sm"><i class="fa fa-shield mr-2"></i> Nomor Resmi, Jangan Percaya Nomor Lain!</p>
+    </div>
+  </div>
+</main>
+
+<a href="https://wa.me/6285355858234" class="tombol-wa" target="_blank"><i class="fa fa-whatsapp"></i></a>
+
+<div class="nav-bawah">
+  <button class="nav-btn aktif" onclick="gantiHalaman('beranda',this)"><i class="fa fa-home"></i><span>Beranda</span></button>
+  <button class="nav-btn" onclick="gantiHalaman('produk',this)"><i class="fa fa-th-large"></i><span>Produk</span></button>
+  <button class="nav-btn" onclick="gantiHalaman('sewa',this)"><i class="fa fa-exchange"></i><span>Sewa</span></button>
+  <button class="nav-btn" onclick="gantiHalaman('pesanan',this)"><i class="fa fa-shopping-bag"></i><span>Pesanan</span></button>
+  <button class="nav-btn" onclick="gantiHalaman('profil',this)"><i class="fa fa-user"></i><span>Profil</span></button>
+</div>
+
+<script>
+const NO_ADMIN = '6285355858234';
+const NO_REKBER = '6285355858241';
+
+function ubahPilihan(el) {
+  const kotak = el.querySelector('.kotak-ceklis');
+  kotak.classList.toggle('terpilih');
+}
+
+function bukaAdmin(namaBarang = null) {
+  if(namaBarang) {
+    const pesan = `🔥 PESANAN ANGKASA STORE 🔥%0A%0A✅ Barang: ${namaBarang}%0A✅ Kondisi: Aman 100%%0A✅ Layanan: 24 Jam%0A%0A🚀 SILAKAN KIRIM DATA UNTUK PROSES`;
+    return window.open(`https://wa.me/${NO_ADMIN}?text=${pesan}`, '_blank');
+  }
+
+  const semuaPilih = document.querySelectorAll('.daftar-item .kotak-ceklis.terpilih');
+  if(semuaPilih.length === 0) return alert('❌ PILIH LAYANAN YANG ANDA INGINKAN DULU!');
+  
+  let daftar = [];
+  semuaPilih.forEach(i => daftar.push(`✅ ${i.parentElement.querySelector('span:last-child').textContent}`));
+  const pesan = `🔥 PESANAN LAYANAN KASS STORE 🔥%0A%0A${daftar.join('%0A')}%0A%0A💸 MOHON DIKONFIRMASI HARGA NYA`;
+  window.open(`https://wa.me/${NO_ADMIN}?text=${pesan}`, '_blank');
+}
+
+function bukaRekber() {
+  window.open(`https://wa.me/${NO_REKBER}?text=Halo Admin Angkasa Store 😊%0ASaya mau pakai JASA REKBER AMAN untuk transaksi, mohon dibantu ya!`, '_blank');
+}
+
+function gantiHalaman(id, btn) {
+  document.querySelectorAll('.halaman').forEach(h=>h.classList.remove('aktif'));
+  document.getElementById(id).classList.add('aktif');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('aktif'));
+  btn.classList.add('aktif');
+}
+</script>
+</body>
+</html>
